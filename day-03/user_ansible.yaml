@@ -1,0 +1,7 @@
+- name: add user fvishw to server
+
+  tasks:
+  - name: add fvishw to server
+    user: 
+      name: fvishw
+      shell: /bin/bash

@@ -1,0 +1,11 @@
+- name: install package in web-server
+  hosts: all
+  becomes: true
+
+  tasks:
+  - name: Install tools
+    yum: 
+      name:
+      - git
+      - wget
+      state: present

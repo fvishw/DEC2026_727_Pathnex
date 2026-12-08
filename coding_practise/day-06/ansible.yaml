@@ -1,0 +1,9 @@
+- name: install nginx
+  hosts: all
+  become: true
+
+  tasks:
+  - name: install nginx # this is not indentet propely
+    yum:
+      name: nginx
+      state: present

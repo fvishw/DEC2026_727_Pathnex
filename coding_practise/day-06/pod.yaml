@@ -1,0 +1,8 @@
+apiVersion: v1 # colon is missing here
+kind: Pod
+metadata:
+ name pathnex
+spec: # colon is missing here too
+ containers:
+  - name: app # colon is missing here too
+    image: nginx # colon is missing here too

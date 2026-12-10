@@ -1,0 +1,10 @@
+- name: install htop if server is based on redhat
+
+  tasks:
+  - name: install htop
+    yum:
+      name: htop
+      state: present
+    when: ansible_facts['os_family'] == "RedHat"
+  
+  

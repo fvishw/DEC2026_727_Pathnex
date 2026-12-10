@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: frotend-pod
+spec:
+  containers:
+  - name: frontend
+    image: nginx:latest
+    livenessProbe: # is contianer started? can restart if stuck
+      httpGet:
+        path: /
+        port: 80
+      initialDelaySeconds: 5 # from start running container it wait for first time
+      periodSeconds: 2 # how often it check
+      timeoutSeconds: 1 # how long it will wait for count req as failed
+      failureThreshhold: 2 # how consicutive failure trigger restart
+    readinessProbe: # is container ready to recieved trafffic? 
+      httpGet:
+        path: /
+        port: 80
+      initialDelaySeconds: 3

@@ -1,0 +1,12 @@
+provider "aws"{
+  region = "ap-south-1"
+}
+
+resource "aws_instance" "web_server"{
+  ami = "ami-0abcd1234abcd1234"
+  instance_type = "c5.xlarge"
+
+  tags= {
+    Name = "pathnex-ec2"
+  }
+}

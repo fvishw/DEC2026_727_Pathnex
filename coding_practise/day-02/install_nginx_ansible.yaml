@@ -1,0 +1,9 @@
+- name: Install nginx in server
+  hosts: all
+  become: true
+
+  tasks:
+  - name: Install nginx package
+    ansible.builtin.package:
+      name: nginx
+      state: present

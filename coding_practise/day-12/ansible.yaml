@@ -1,0 +1,12 @@
+- name: add pathnex config to server
+  hosts: all
+  become: true
+
+  tasks: 
+  - name: write content to config file
+    copy: 
+      dest: /etc/pathnex.conf
+      content: |
+        welcome to pathnex devops training
+        today is day 12
+      

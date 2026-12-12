@@ -1,0 +1,16 @@
+- name: Manage nginx conf
+  hosts: all
+  becomes: true
+
+  tasks:
+  - name: update config file
+    copy:
+      src: index.html
+      dest: /usr/share/nginx/html/index.html
+    notify: Restart Nginx
+
+  handlers:
+  - name: Restart Nginx
+    service:
+      name: nginx
+      state: restarted

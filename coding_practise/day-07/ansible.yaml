@@ -1,0 +1,7 @@
+- name: install nginx
+
+- tasks:
+  - name: install nginx in server
+    yum: 
+      name: nginx
+      state: present

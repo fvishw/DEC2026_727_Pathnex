@@ -1,0 +1,27 @@
+pipeline{
+    agent any
+    tools{
+        maven 'Maven:3.9'
+    }
+    environment{
+        INSTITUTE_NAME = "pathnex"
+    }
+    stages{
+        stage('Checkout'){
+            steps{
+                git url: 'https://github.com/Pathnex/sample-java-app.git'
+            }
+        }
+        stage('Build'){
+            steps{
+                sh 'mvn clean compile'
+            }
+        }
+        stage('Archive'){
+            steps{
+                archiveArtifacts artifacts: 'target/*.jar',   // for copying file from agent to controller machine
+                fingerprint: true // generate md5 checksum for jar file
+            }
+        }
+    }
+}

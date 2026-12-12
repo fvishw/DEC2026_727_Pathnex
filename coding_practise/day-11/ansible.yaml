@@ -1,5 +1,7 @@
 - name: install maria-db
-
+  hosts: all
+  become: true
+  
   tasks:
   - name: install maria-db
     package:

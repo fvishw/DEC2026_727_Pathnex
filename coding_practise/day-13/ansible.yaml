@@ -1,0 +1,9 @@
+- name: install nginx 
+  hosts: all #this two are missing
+  become: true
+
+  tasks:
+  - name: install nginx
+    ansible.builtin.service:
+      name: nginx
+      state: present

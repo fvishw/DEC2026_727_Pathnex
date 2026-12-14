@@ -1,0 +1,14 @@
+- name: install maria-db
+  hosts: all
+  become: true
+  
+  tasks:
+  - name: install maria-db
+    package:
+      name: mariadb-server
+      state: present
+  - name: enable maria-db-server
+    service:
+      name: mariadb-server
+      state: started
+      enabled: true

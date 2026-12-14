@@ -1,0 +1,21 @@
+pipeline{
+    agent any
+    tools{
+        maven 'Maven-17'
+    }
+    environment{
+        INSTITUTE_NAME = "pathnex"
+    }
+    stages{
+        stage('Checkout'){
+            steps{
+                git scm
+            }
+        }
+        stages('Build'){
+            steps{
+                sh 'mvn clean package'
+            }
+        }
+    }
+}

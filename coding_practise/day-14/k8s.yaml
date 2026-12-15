@@ -24,6 +24,9 @@ kind: Service
 metadata:
   name: frontend-service
 spec:
+  selector:
+    matchLabels:
+      app: frontend
   type: NodePort
   port: 80 # point towards service port
   targetPort: 80 # points towards pod's port

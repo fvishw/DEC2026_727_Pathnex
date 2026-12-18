@@ -1,0 +1,12 @@
+- name: install java and add it to path
+
+  tasks:
+  - name: install java
+    package:
+      name: java-11-openjdk
+      state: present
+
+  - name: set path
+    lineinfile:
+      path: /etc/profile
+      line: 'export JAVA=/usr/lib/jvm/java-11-openjdk'

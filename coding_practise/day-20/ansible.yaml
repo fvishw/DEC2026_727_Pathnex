@@ -1,0 +1,8 @@
+- name: Install stuff
+  hosts: all
+  become: true
+  tasks:
+  - name: install
+    yum:
+      name: httpd
+      state: present

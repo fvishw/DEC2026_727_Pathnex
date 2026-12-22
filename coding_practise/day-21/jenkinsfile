@@ -1,0 +1,25 @@
+pipeline{
+    agent any
+    environment{
+        INSTITUTE_NAME = "pathnex"
+    }
+    stages{
+        stage('Deploy to Dev'){
+            steps{
+                sh 'echo "deploying $INSTITUTE_NAME to dev"'
+            }
+        }
+        stage('Deploy to Staging'){
+            steps{
+                input message: "Approve Staging Deployment?"
+                sh 'echo "deploying $INSTITUTE_NAME to Staging"'
+            }
+        }
+        stage('Deploy to Prod'){
+            steps{
+                input message:"Approve Prod Deployment"
+                sh 'echo "Deploying $INSTITUTE_NAME to Prod"'
+            }
+        }
+    }
+}

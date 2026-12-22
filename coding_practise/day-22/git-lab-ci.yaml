@@ -1,0 +1,11 @@
+stages: build
+
+variables: INSTITUTE_NAME = "pathnex" TEAM = "Devops" ENV = "dev"
+
+build_app:
+  stage: build
+  image: maven:3.8.1-jdk-17
+  script:
+  - echo "Building $INSTITUTE_NAME app for $TEAM team in $ENV environment"
+  only:
+  - tags

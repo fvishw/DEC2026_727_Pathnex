@@ -1,0 +1,18 @@
+- name: copy nginx and restart it
+  hosts: all
+  become: true
+
+  tasks: 
+  - name: copy nginx conf
+    copy:
+      dest: /etc/nginx/nginx.conf
+      content: |
+        user nginx;
+        worker_processes auto; 
+      notify: restart nginx
+    
+  handlers:
+  - name: restart nginx
+    ansible.builtin.service:
+      name: nginx
+      state: restarted

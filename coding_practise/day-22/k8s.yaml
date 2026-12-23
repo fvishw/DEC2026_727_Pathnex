@@ -1,0 +1,16 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: pathnex-daemon
+spec:
+  selector:
+    matchLabels:
+      app: logger
+  template:
+    metadata:
+      labels:
+        app: logger
+    containers:
+    - image: busybox
+      name: logger
+      command: [ "sh", "-c", "while true; do echo Pathnex Node Monitor; sleep 20; done" ]

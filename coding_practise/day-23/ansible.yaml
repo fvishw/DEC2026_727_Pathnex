@@ -1,0 +1,9 @@
+- name: create user pathnex
+  hosts: all
+  become: true
+
+  tasks:
+  - name: create user pathnex
+    user:
+      name: pathnex
+      comment: "Pathnex Developer User"
